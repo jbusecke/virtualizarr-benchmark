@@ -1,6 +1,7 @@
 
 import argparse
 import os
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 from datetime import date, timedelta
 import time
 
@@ -20,7 +21,7 @@ paths = [
 ]
 urls = [f"{bucket}/{path}" for path in paths]
 
-urls = urls
+urls = urls[:128] # reduce for full test run
 
 gcs_store = GCSStore(
     bucket=bucket.replace('gs://',''),
@@ -28,9 +29,16 @@ gcs_store = GCSStore(
 )
 
 arg_parser = argparse.ArgumentParser()
+PARALLEL_MAP = {
+    'threadpool': ThreadPoolExecutor,
+    'processpool': ProcessPoolExecutor,
+}
+
 def parse_parallel(x):
     if x.lower() == 'false':
         return False
+    if x.lower() in PARALLEL_MAP:
+        return PARALLEL_MAP[x.lower()]
     return x  # 'dask' or 'lithops'
 
 arg_parser.add_argument('--parallel', type=parse_parallel, default=False)
@@ -57,7 +65,7 @@ elif args.mode == 'open_virtual_dataset':
         print(f"  [refs]   {t1 - t0:.2f}s")
 
 elif args.mode == 'open_virtual_mfdataset':
-    batchsize = 32
+    batchsize = 8
     for i in range(0, len(urls), batchsize):
         batch = urls[i:i + batchsize]
         batch_name = f"batch_{i // batchsize + 1:03d}_of_{-(-len(urls) // batchsize):03d}"
@@ -68,7 +76,6 @@ elif args.mode == 'open_virtual_mfdataset':
             urls=batch, 
             parser=parser,
             parallel=args.parallel,
-            # bypass_combine=True,
             loadable_variables=['time', 'lat', 'lon', 'level','sample', 'datetime', 'init_time'],
             registry=registry,
             combine='nested',

@@ -1,5 +1,5 @@
 # Increasing memory issue
-In the 'full' notebook to ingest data we noticed that ram was steadily increasing for each generate refs/write/commit batch. This should not be the case and will prevent a 'set it and forget it' ingestion of large amounts of native zarr stores.
+In the 'full' notebook to ingest data we noticed that ram was rapidly increasing for each generate refs/write/commit batch. This should not be the case and will prevent a 'set it and forget it' ingestion of large amounts of native zarr stores.
 
 **I diagnosed memory useage mainly from the coiled metrics dashboard**. Locally it was harder to try this due low ram and a bunch of other things going on.
 
@@ -7,7 +7,9 @@ In the 'full' notebook to ingest data we noticed that ram was steadily increasin
 - The memory increase observed is (at least not entirely) a problem with IC, we can reproduce this entirely without it and this repo focuses on the VZ related memory increase.
 - It is not a notebook specific thing we can reproduce with a script
 - It is not the parser in a script (run the test script with `--mode parse`) to confirm
-- It is .... open_mfdataset?
+- It is not to first order an issue with `open_virtual_mfdataset` but mostly an issue with the lithops executor (see https://github.com/zarr-developers/VirtualiZarr/pull/925 and related)
+  - I am still seeing a subtle increase in RAM when using ``--mode open_virtual_mfdataset` + `--parallel false`! See [](./screenshots/open_mf_serial.png) which might need some more attention in the future
+
 
 ## How to use
 
@@ -44,6 +46,9 @@ and then you can run the script
 uv run test_script.py
 ```
 
+> ![WARNING]
+> Make sure to properly shut down the juyperlab terminal (in the running kernels and terminals) at the end of every test run, not doing that somehow does not release memory? **which also explains my mixed interpretations of results earlier 🤬
+
 ### Complex reproducer
 The case observed in the original data ingestion notebook seems to be reproducible with 
 
@@ -64,4 +69,6 @@ Ok so my suspicion is that there is something wrong with open_mfdataset (even wh
 - [x] Now I **have a solution** that includes the closer logic + lithops cleanup fix. BUT was this just a lithops issue after all?
 - [ ] **DOES THIS WORK WITH open_mfdataset and the serial executor?
     - [ ] test before our fix
-    - [ ] Test after our fix (using `216fb0989a88b916f6ca7f3a2e744d35ca59deaf` as VZ hash)
+    - [x] Test after our fix (using 
+    `216fb0989a88b916f6ca7f3a2e744d35ca59deaf` as VZ hash)
+      - very slight increase, see above.
