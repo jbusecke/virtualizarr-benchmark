@@ -1,0 +1,29 @@
+[project]
+name = "memory-increase"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "virtualizarr",
+    "icechunk",
+    "zarr",
+    "xarray==2026.2.0",
+    "obstore==0.9.1",
+    "pyarrow",
+    "arro3-core==0.8.0",
+    "psutil",
+    "matplotlib",
+    "snakeviz>=2.2.2",
+    "pyinstrument>=5.1.2",
+    "lithops>=3.6.4",
+    "dask>=2026.1.2",
+    "coiled>=1.133.0",
+    "jupyterlab>=4.5.6",
+    "jupyter-server-proxy>=4.4.0",
+]
+
+[tool.uv.sources]
+# base branch
+# Pointing to https://github.com/zarr-developers/VirtualiZarr/pull/925/commits
+virtualizarr = { git = "https://github.com/zarr-developers/VirtualiZarr.git", rev = "216fb0989a88b916f6ca7f3a2e744d35ca59deaf" }
+icechunk = { git = "https://github.com/earth-mover/icechunk.git", rev = "eb30703485daf4b67fc04e846744b08d6ba6563f", subdirectory = "icechunk-python" }
+zarr = { git = "https://github.com/zarr-developers/zarr-python.git", rev = "8d018608f1abbbbf3b50e5908c611efe74cbed87" }
