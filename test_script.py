@@ -21,7 +21,7 @@ paths = [
 ]
 urls = [f"{bucket}/{path}" for path in paths]
 
-urls = urls[:128] # reduce for full test run
+urls = urls[:256] # reduce for full test run
 
 gcs_store = GCSStore(
     bucket=bucket.replace('gs://',''),
@@ -65,7 +65,7 @@ elif args.mode == 'open_virtual_dataset':
         print(f"  [refs]   {t1 - t0:.2f}s")
 
 elif args.mode == 'open_virtual_mfdataset':
-    batchsize = 8
+    batchsize = 16
     for i in range(0, len(urls), batchsize):
         batch = urls[i:i + batchsize]
         batch_name = f"batch_{i // batchsize + 1:03d}_of_{-(-len(urls) // batchsize):03d}"

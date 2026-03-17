@@ -45,6 +45,10 @@ and then you can run the script
 ```
 uv run test_script.py
 ```
+Or the full suite of tests with 
+```
+uv run ./run_memray.sh
+```
 
 > ![WARNING]
 > Make sure to properly shut down the juyperlab terminal (in the running kernels and terminals) at the end of every test run, not doing that somehow does not release memory? **which also explains my mixed interpretations of results earlier 🤬

@@ -1,0 +1,8 @@
+mode,parallel,status,duration_bare_s,duration_memray_s,peak_mb,mid_rss_mb,final_rss_mb,growth_ratio,verdict
+parse,false,success,1320.0,5023.7,740.4,655.9,693.4,1.057,stable
+open_virtual_dataset,false,success,1527.9,5085.3,767.6,684.6,746.5,1.09,stable
+open_virtual_mfdataset,false,success,1445.3,5097.5,4938.7,3505.2,4588.1,1.309,growing
+open_virtual_mfdataset,dask,success,1352.0,6213.8,7227.7,5603.2,7227.7,1.29,growing
+open_virtual_mfdataset,lithops,success,284.5,343.7,6439.6,3064.5,4391.7,1.433,growing
+open_virtual_mfdataset,threadpool,success,1711.6,7457.8,7148.9,4989.1,5271.3,1.057,stable
+open_virtual_mfdataset,processpool,failed,4.7,6.3,,,,,error
