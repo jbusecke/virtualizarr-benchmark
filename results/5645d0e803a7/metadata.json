@@ -1,0 +1,375 @@
+{
+  "id": "5645d0e803a7",
+  "label": "virtualizarr: PR 936",
+  "deps": {
+    "virtualizarr": {
+      "rev": "682b142cf58e53a6dd74a7ea09a42b787d9832ee",
+      "label": " PR 936"
+    }
+  },
+  "installed_versions": {
+    "Pygments": {
+      "version": "2.19.2"
+    },
+    "linkify-it-py": {
+      "version": "2.1.0"
+    },
+    "typing_extensions": {
+      "version": "4.15.0"
+    },
+    "ipython": {
+      "version": "9.11.0"
+    },
+    "distributed": {
+      "version": "2026.1.2"
+    },
+    "h11": {
+      "version": "0.16.0"
+    },
+    "h2": {
+      "version": "4.3.0"
+    },
+    "executing": {
+      "version": "2.2.1"
+    },
+    "wrapt": {
+      "version": "2.1.2"
+    },
+    "filelock": {
+      "version": "3.25.2"
+    },
+    "toml": {
+      "version": "0.10.2"
+    },
+    "cryptography": {
+      "version": "46.0.5"
+    },
+    "matplotlib-inline": {
+      "version": "0.2.1"
+    },
+    "stack-data": {
+      "version": "0.6.3"
+    },
+    "tornado": {
+      "version": "6.5.5"
+    },
+    "packaging": {
+      "version": "26.0",
+      "url": "file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1769093650/work",
+      "requested_revision": null,
+      "commit_id": null
+    },
+    "obstore": {
+      "version": "0.9.1"
+    },
+    "bcrypt": {
+      "version": "5.0.0"
+    },
+    "pyarrow": {
+      "version": "23.0.1"
+    },
+    "invoke": {
+      "version": "2.2.1"
+    },
+    "tabulate": {
+      "version": "0.10.0"
+    },
+    "ipython_pygments_lexers": {
+      "version": "1.1.1"
+    },
+    "numcodecs": {
+      "version": "0.16.5"
+    },
+    "yarl": {
+      "version": "1.23.0"
+    },
+    "propcache": {
+      "version": "0.4.1"
+    },
+    "attrs": {
+      "version": "26.1.0"
+    },
+    "s3transfer": {
+      "version": "0.16.0"
+    },
+    "fabric": {
+      "version": "3.2.2"
+    },
+    "prometheus_client": {
+      "version": "0.24.1"
+    },
+    "obspec-utils": {
+      "version": "0.9.0"
+    },
+    "ujson": {
+      "version": "5.12.0"
+    },
+    "tqdm": {
+      "version": "4.67.3"
+    },
+    "zict": {
+      "version": "3.0.0"
+    },
+    "jupyterlab_widgets": {
+      "version": "3.0.16"
+    },
+    "numpy": {
+      "version": "2.4.3"
+    },
+    "decorator": {
+      "version": "5.2.1"
+    },
+    "MarkupSafe": {
+      "version": "3.0.3"
+    },
+    "setuptools": {
+      "version": "82.0.1"
+    },
+    "zarr": {
+      "version": "3.1.6.dev70+g536ce9dbf",
+      "url": "https://github.com/zarr-developers/zarr-python.git",
+      "requested_revision": "536ce9dbfb573f9f99a836bc1417a41566cb3426",
+      "commit_id": "536ce9dbfb573f9f99a836bc1417a41566cb3426"
+    },
+    "aiohttp": {
+      "version": "3.13.3"
+    },
+    "donfig": {
+      "version": "0.8.1.post1"
+    },
+    "markdown-it-py": {
+      "version": "4.0.0"
+    },
+    "obspec": {
+      "version": "0.1.0"
+    },
+    "uc-micro-py": {
+      "version": "2.0.0"
+    },
+    "ptyprocess": {
+      "version": "0.7.0"
+    },
+    "certifi": {
+      "version": "2026.2.25"
+    },
+    "jedi": {
+      "version": "0.19.2"
+    },
+    "coiled": {
+      "version": "1.133.0"
+    },
+    "PyNaCl": {
+      "version": "1.6.2"
+    },
+    "wheel": {
+      "version": "0.46.3"
+    },
+    "widgetsnbextension": {
+      "version": "4.0.15"
+    },
+    "jsondiff": {
+      "version": "2.2.1"
+    },
+    "partd": {
+      "version": "1.4.2"
+    },
+    "wcwidth": {
+      "version": "0.6.0"
+    },
+    "Deprecated": {
+      "version": "1.3.1"
+    },
+    "cffi": {
+      "version": "2.0.0"
+    },
+    "hyperframe": {
+      "version": "6.1.0"
+    },
+    "pycparser": {
+      "version": "3.0"
+    },
+    "prompt_toolkit": {
+      "version": "3.0.52"
+    },
+    "backoff": {
+      "version": "2.2.1"
+    },
+    "rich": {
+      "version": "14.3.3"
+    },
+    "hpack": {
+      "version": "4.1.0"
+    },
+    "sortedcontainers": {
+      "version": "2.4.0"
+    },
+    "memray": {
+      "version": "1.19.2"
+    },
+    "httpcore": {
+      "version": "1.0.9"
+    },
+    "pure_eval": {
+      "version": "0.2.3"
+    },
+    "aiohappyeyeballs": {
+      "version": "2.6.1"
+    },
+    "msgpack": {
+      "version": "1.1.2"
+    },
+    "pathlib_abc": {
+      "version": "0.5.2"
+    },
+    "paramiko": {
+      "version": "4.0.0"
+    },
+    "click": {
+      "version": "8.3.1"
+    },
+    "ps-mem": {
+      "version": "3.14"
+    },
+    "fsspec": {
+      "version": "2026.2.0"
+    },
+    "requests": {
+      "version": "2.32.5"
+    },
+    "asttokens": {
+      "version": "3.0.1"
+    },
+    "aiosignal": {
+      "version": "1.4.0"
+    },
+    "cloudpickle": {
+      "version": "3.1.2"
+    },
+    "pip": {
+      "version": "26.0.1",
+      "url": "file:///home/conda/feedstock_root/build_artifacts/pip_1770270195740/work",
+      "requested_revision": null,
+      "commit_id": null
+    },
+    "pexpect": {
+      "version": "4.9.0"
+    },
+    "PyYAML": {
+      "version": "6.0.3"
+    },
+    "multidict": {
+      "version": "6.7.1"
+    },
+    "idna": {
+      "version": "3.11"
+    },
+    "ipywidgets": {
+      "version": "8.1.8"
+    },
+    "urllib3": {
+      "version": "2.6.3"
+    },
+    "charset-normalizer": {
+      "version": "3.4.6"
+    },
+    "boto3": {
+      "version": "1.42.71"
+    },
+    "pyparsing": {
+      "version": "3.3.2"
+    },
+    "virtualizarr": {
+      "version": "2.4.1.dev34+g682b142cf",
+      "url": "https://github.com/zarr-developers/VirtualiZarr.git",
+      "requested_revision": "682b142cf58e53a6dd74a7ea09a42b787d9832ee",
+      "commit_id": "682b142cf58e53a6dd74a7ea09a42b787d9832ee"
+    },
+    "tblib": {
+      "version": "3.2.2"
+    },
+    "universal_pathlib": {
+      "version": "0.3.10"
+    },
+    "toolz": {
+      "version": "1.1.0"
+    },
+    "Jinja2": {
+      "version": "3.1.6"
+    },
+    "pika": {
+      "version": "1.3.2"
+    },
+    "mdit-py-plugins": {
+      "version": "0.5.0"
+    },
+    "httpx": {
+      "version": "0.28.1"
+    },
+    "textual": {
+      "version": "8.1.1"
+    },
+    "comm": {
+      "version": "0.2.3"
+    },
+    "parso": {
+      "version": "0.8.6"
+    },
+    "jmespath": {
+      "version": "1.1.0"
+    },
+    "pandas": {
+      "version": "3.0.1"
+    },
+    "botocore": {
+      "version": "1.42.71"
+    },
+    "traitlets": {
+      "version": "5.14.3"
+    },
+    "locket": {
+      "version": "1.0.0"
+    },
+    "psutil": {
+      "version": "7.2.2"
+    },
+    "xarray": {
+      "version": "2026.2.0"
+    },
+    "frozenlist": {
+      "version": "1.8.0"
+    },
+    "six": {
+      "version": "1.17.0"
+    },
+    "pip-requirements-parser": {
+      "version": "32.0.1"
+    },
+    "python-dateutil": {
+      "version": "2.9.0.post0"
+    },
+    "google-crc32c": {
+      "version": "1.8.0"
+    },
+    "mdurl": {
+      "version": "0.1.2"
+    },
+    "anyio": {
+      "version": "4.12.1"
+    },
+    "lithops": {
+      "version": "3.6.4"
+    },
+    "arro3-core": {
+      "version": "0.8.0"
+    },
+    "platformdirs": {
+      "version": "4.9.4"
+    },
+    "gilknocker": {
+      "version": "0.4.2"
+    },
+    "dask": {
+      "version": "2026.1.2"
+    }
+  }
+}
