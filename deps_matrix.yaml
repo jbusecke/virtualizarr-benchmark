@@ -1,0 +1,79 @@
+dependencies:
+  # --- varied deps (drive the cartesian product) ---
+  virtualizarr:
+    pip: "git+https://github.com/zarr-developers/VirtualiZarr.git@{rev}"
+    revisions:
+      - rev: "f013d7471294dfe9fadf7109ab050e2781ef5e72"
+        label: "PR 925 -- before the broken rewrite"
+      - rev: "682b142cf58e53a6dd74a7ea09a42b787d9832ee"
+        label: " PR 936"
+      # - rev: "INSERT_HASH_HERE"
+      #   label: "PR-925-tip"
+  zarr:
+    hidden: true
+    pip: "git+https://github.com/zarr-developers/zarr-python.git@{rev}"
+    revisions:
+      - rev: "536ce9dbfb573f9f99a836bc1417a41566cb3426"
+        label: "main March 18 2026"
+
+  # --- fixed deps (hidden from report, recorded for reproducibility) ---
+  xarray:
+    hidden: true
+    pip: "xarray=={rev}"
+    revisions:
+      - rev: "2026.2.0"
+        label: "2026.2.0"
+  obstore:
+    hidden: true
+    pip: "obstore=={rev}"
+    revisions:
+      - rev: "0.9.1"
+        label: "0.9.1"
+  pyarrow:
+    hidden: true
+    pip: "pyarrow=={rev}"
+    revisions:
+      - rev: "23.0.1"
+        label: "23.0.1"
+  arro3-core:
+    hidden: true
+    pip: "arro3-core=={rev}"
+    revisions:
+      - rev: "0.8.0"
+        label: "0.8.0"
+  psutil:
+    hidden: true
+    pip: "psutil=={rev}"
+    revisions:
+      - rev: "7.2.2"
+        label: "7.2.2"
+  lithops:
+    hidden: true
+    pip: "lithops=={rev}"
+    revisions:
+      - rev: "3.6.4"
+        label: "3.6.4"
+  dask:
+    hidden: true
+    pip: "dask=={rev}"
+    revisions:
+      - rev: "2026.1.2"
+        label: "2026.1.2"
+  memray:
+    hidden: true
+    pip: "memray=={rev}"
+    revisions:
+      - rev: "1.19.2"
+        label: "1.19.2"
+
+test_axes:
+  modes:
+    - parse
+    - open_virtual_dataset
+    - open_virtual_mfdataset
+  parallel_modes:
+    - "false"
+    - threadpool
+    - processpool
+    - dask
+    - lithops

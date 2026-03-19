@@ -2110,44 +2110,49 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "arro3-core" },
-    { name = "coiled" },
     { name = "dask" },
     { name = "icechunk" },
-    { name = "jupyter-server-proxy" },
-    { name = "jupyterlab" },
     { name = "lithops" },
-    { name = "matplotlib" },
     { name = "memray" },
     { name = "obstore" },
     { name = "psutil" },
     { name = "pyarrow" },
-    { name = "pyinstrument" },
-    { name = "snakeviz" },
     { name = "virtualizarr" },
     { name = "xarray" },
     { name = "zarr" },
 ]
 
+[package.optional-dependencies]
+dev = [
+    { name = "coiled" },
+    { name = "jupyter-server-proxy" },
+    { name = "jupyterlab" },
+    { name = "matplotlib" },
+    { name = "pyinstrument" },
+    { name = "snakeviz" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "arro3-core", specifier = "==0.8.0" },
-    { name = "coiled", specifier = ">=1.133.0" },
+    { name = "coiled", marker = "extra == 'dev'", specifier = ">=1.133.0" },
     { name = "dask", specifier = ">=2026.1.2" },
     { name = "icechunk", git = "https://github.com/earth-mover/icechunk.git?subdirectory=icechunk-python&rev=eb30703485daf4b67fc04e846744b08d6ba6563f" },
-    { name = "jupyter-server-proxy", specifier = ">=4.4.0" },
-    { name = "jupyterlab", specifier = ">=4.5.6" },
+    { name = "jupyter-server-proxy", marker = "extra == 'dev'", specifier = ">=4.4.0" },
+    { name = "jupyterlab", marker = "extra == 'dev'", specifier = ">=4.5.6" },
     { name = "lithops", specifier = ">=3.6.4" },
-    { name = "matplotlib" },
+    { name = "matplotlib", marker = "extra == 'dev'" },
     { name = "memray", specifier = ">=1.19.2" },
     { name = "obstore", specifier = "==0.9.1" },
     { name = "psutil" },
     { name = "pyarrow" },
-    { name = "pyinstrument", specifier = ">=5.1.2" },
-    { name = "snakeviz", specifier = ">=2.2.2" },
-    { name = "virtualizarr", git = "https://github.com/zarr-developers/VirtualiZarr.git?rev=216fb0989a88b916f6ca7f3a2e744d35ca59deaf" },
+    { name = "pyinstrument", marker = "extra == 'dev'", specifier = ">=5.1.2" },
+    { name = "snakeviz", marker = "extra == 'dev'", specifier = ">=2.2.2" },
+    { name = "virtualizarr", git = "https://github.com/zarr-developers/VirtualiZarr.git?rev=333070f397a52cf1c69d9c060cd68539740f8c5f" },
     { name = "xarray", specifier = "==2026.2.0" },
     { name = "zarr", git = "https://github.com/zarr-developers/zarr-python.git?rev=8d018608f1abbbbf3b50e5908c611efe74cbed87" },
 ]
+provides-extras = ["dev"]
 
 [[package]]
 name = "memray"
@@ -3901,8 +3906,8 @@ wheels = [
 
 [[package]]
 name = "virtualizarr"
-version = "2.4.1.dev37+g216fb0989"
-source = { git = "https://github.com/zarr-developers/VirtualiZarr.git?rev=216fb0989a88b916f6ca7f3a2e744d35ca59deaf#216fb0989a88b916f6ca7f3a2e744d35ca59deaf" }
+version = "2.4.1.dev19+g333070f39"
+source = { git = "https://github.com/zarr-developers/VirtualiZarr.git?rev=333070f397a52cf1c69d9c060cd68539740f8c5f#333070f397a52cf1c69d9c060cd68539740f8c5f" }
 dependencies = [
     { name = "numcodecs" },
     { name = "numpy" },
