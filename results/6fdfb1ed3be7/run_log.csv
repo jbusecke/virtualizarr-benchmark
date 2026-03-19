@@ -1,0 +1,6 @@
+mode,parallel,status,error,duration_bare_s,duration_memray_s,peak_cpu_pct,avg_cpu_pct,peak_recv_mb_s,avg_recv_mb_s,peak_mb,mid_rss_mb,final_rss_mb
+open_virtual_mfdataset,false,success,,306.0,851.1,67.2,35.4,30.54,11.97,1144.8,488.5,771.4
+open_virtual_mfdataset,threadpool,success,,246.6,674.9,67.8,44.5,5815.33,28.56,1596.5,908.5,1162.4
+open_virtual_mfdataset,processpool,success,,196.9,197.3,100.0,90.0,60.3,18.38,997.3,761.4,381.5
+open_virtual_mfdataset,dask,success,,195.0,249.6,62.9,33.4,235.21,14.19,1340.7,710.0,636.4
+open_virtual_mfdataset,lithops,success,,191.1,194.3,100.0,91.2,68.38,18.93,7522.8,5318.3,7328.3

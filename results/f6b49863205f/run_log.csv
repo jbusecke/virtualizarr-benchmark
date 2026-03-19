@@ -1,8 +1,0 @@
-mode,parallel,status,error,duration_bare_s,duration_memray_s,peak_mb,mid_rss_mb,final_rss_mb
-parse,false,success,,387.2,1368.8,514.3,449.1,496.9
-open_virtual_dataset,false,success,,376.8,1384.7,528.4,482.9,522.3
-open_virtual_mfdataset,false,success,,450.2,1674.4,1189.5,698.9,751.3
-open_virtual_mfdataset,threadpool,success,,466.5,0.0,1106.3,462.7,928.5
-open_virtual_mfdataset,processpool,success,,394.3,407.3,1197.9,494.1,673.4
-open_virtual_mfdataset,dask,success,,971.2,394.5,1492.0,682.7,430.5
-open_virtual_mfdataset,lithops,success,,380.7,375.9,1697.5,983.3,1061.4

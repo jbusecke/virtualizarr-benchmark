@@ -30,7 +30,7 @@ def parse_parallel(x):
     return x
 
 
-def get_urls(n: int = 64) -> list[str]:
+def get_urls(n: int = 32) -> list[str]:
     paths = [
         f"weathernext_2_0_0/zarr/2025_to_present/{d:%Y%m%d}_{h:02d}hr_01_preds/predictions.zarr"
         for d in (date(2025, 1, 1) + timedelta(days=i) for i in range((date.today() - date(2025, 1, 1)).days))

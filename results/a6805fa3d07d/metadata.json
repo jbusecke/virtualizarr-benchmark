@@ -1,10 +1,10 @@
 {
-  "id": "f6b49863205f",
-  "label": "virtualizarr:PR 925 -- before the broken rewrite",
+  "id": "a6805fa3d07d",
+  "label": "virtualizarr: PR 925 passing tests",
   "deps": {
     "virtualizarr": {
-      "rev": "f013d7471294dfe9fadf7109ab050e2781ef5e72",
-      "label": "PR 925 -- before the broken rewrite"
+      "rev": "887edac031e5588a854180f4157e92a8e0313a01",
+      "label": " PR 925 passing tests"
     }
   },
   "installed_versions": {
@@ -266,14 +266,14 @@
     "ipywidgets": {
       "version": "8.1.8"
     },
+    "boto3": {
+      "version": "1.42.72"
+    },
     "urllib3": {
       "version": "2.6.3"
     },
     "charset-normalizer": {
       "version": "3.4.6"
-    },
-    "boto3": {
-      "version": "1.42.71"
     },
     "pyparsing": {
       "version": "3.3.2"
@@ -296,6 +296,12 @@
     "mdit-py-plugins": {
       "version": "0.5.0"
     },
+    "virtualizarr": {
+      "version": "2.4.1.dev65+g887edac03",
+      "url": "https://github.com/zarr-developers/VirtualiZarr.git",
+      "requested_revision": "887edac031e5588a854180f4157e92a8e0313a01",
+      "commit_id": "887edac031e5588a854180f4157e92a8e0313a01"
+    },
     "httpx": {
       "version": "0.28.1"
     },
@@ -311,17 +317,11 @@
     "jmespath": {
       "version": "1.1.0"
     },
-    "virtualizarr": {
-      "version": "2.4.1.dev35+gf013d7471",
-      "url": "https://github.com/zarr-developers/VirtualiZarr.git",
-      "requested_revision": "f013d7471294dfe9fadf7109ab050e2781ef5e72",
-      "commit_id": "f013d7471294dfe9fadf7109ab050e2781ef5e72"
-    },
     "pandas": {
       "version": "3.0.1"
     },
     "botocore": {
-      "version": "1.42.71"
+      "version": "1.42.72"
     },
     "traitlets": {
       "version": "5.14.3"

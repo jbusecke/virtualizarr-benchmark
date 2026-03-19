@@ -186,10 +186,36 @@ def make_map_fn(environ: dict, env_name: str):
 
         installed_versions = _installed_versions()
 
+        import threading
         import traceback as tb
 
-        # Bare run for wall-clock timing and success status
+        import psutil
+
+        SAMPLE_INTERVAL = 0.5
+
+        def _monitor(stop_event, cpu_samples, recv_rate_samples):
+            psutil.cpu_percent(interval=None)  # discard first (always 0.0)
+            prev_recv = psutil.net_io_counters().bytes_recv
+            prev_t = time.perf_counter()
+            while not stop_event.is_set():
+                stop_event.wait(SAMPLE_INTERVAL)
+                now = time.perf_counter()
+                cur_recv = psutil.net_io_counters().bytes_recv
+                dt = now - prev_t
+                cpu_samples.append(psutil.cpu_percent(interval=None))
+                recv_rate_samples.append((cur_recv - prev_recv) / dt / 1e6)  # MB/s
+                prev_recv = cur_recv
+                prev_t = now
+
+        # Bare run for wall-clock timing, success status, CPU and network metrics
         error_tb = ""
+        cpu_samples: list[float] = []
+        recv_rate_samples: list[float] = []
+        stop_evt = threading.Event()
+        monitor_thread = threading.Thread(
+            target=_monitor, args=(stop_evt, cpu_samples, recv_rate_samples), daemon=True
+        )
+        monitor_thread.start()
         t0 = time.perf_counter()
         try:
             test_mod.run_test(mode, parallel)
@@ -199,6 +225,13 @@ def make_map_fn(environ: dict, env_name: str):
             error_tb = tb.format_exc()
             print(f"[FAILED] {mode}/{parallel}:\n{error_tb}")
         t_bare = round(time.perf_counter() - t0, 1)
+        stop_evt.set()
+        monitor_thread.join()
+
+        peak_cpu_pct = round(max(cpu_samples, default=0.0), 1)
+        avg_cpu_pct = round(sum(cpu_samples) / len(cpu_samples), 1) if cpu_samples else 0.0
+        peak_recv_mb_s = round(max(recv_rate_samples, default=0.0), 2)
+        avg_recv_mb_s = round(sum(recv_rate_samples) / len(recv_rate_samples), 2) if recv_rate_samples else 0.0
 
         # memray.Tracker instruments the in-process call rather than spawning a
         # fresh interpreter. RSS includes the Coiled worker baseline, but that
@@ -226,6 +259,10 @@ def make_map_fn(environ: dict, env_name: str):
             "error": error_tb,
             "duration_bare_s": t_bare,
             "duration_memray_s": t_memray,
+            "peak_cpu_pct": peak_cpu_pct,
+            "avg_cpu_pct": avg_cpu_pct,
+            "peak_recv_mb_s": peak_recv_mb_s,
+            "avg_recv_mb_s": avg_recv_mb_s,
             **analyze_mod.analyze(bin_path),
             "flamegraph_html": P(html_path).read_text() if P(html_path).exists() else "",
             "installed_versions": installed_versions,
@@ -241,6 +278,8 @@ def make_map_fn(environ: dict, env_name: str):
 CSV_FIELDS = [
     "mode", "parallel", "status", "error",
     "duration_bare_s", "duration_memray_s",
+    "peak_cpu_pct", "avg_cpu_pct",
+    "peak_recv_mb_s", "avg_recv_mb_s",
     "peak_mb", "mid_rss_mb", "final_rss_mb",
 ]
 

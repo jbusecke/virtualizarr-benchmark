@@ -3,12 +3,10 @@ dependencies:
   virtualizarr:
     pip: "git+https://github.com/zarr-developers/VirtualiZarr.git@{rev}"
     revisions:
-      - rev: "f013d7471294dfe9fadf7109ab050e2781ef5e72"
-        label: "PR 925 -- before the broken rewrite"
-      - rev: "682b142cf58e53a6dd74a7ea09a42b787d9832ee"
-        label: " PR 936"
-      # - rev: "INSERT_HASH_HERE"
-      #   label: "PR-925-tip"
+      - rev: "fa0461e4131ab85ce8e66d3ee766607ef9c8fb64"
+        label: " Main Mar 19 "
+      - rev: "887edac031e5588a854180f4157e92a8e0313a01"
+        label: " PR 925 passing tests"
   zarr:
     hidden: true
     pip: "git+https://github.com/zarr-developers/zarr-python.git@{rev}"

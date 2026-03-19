@@ -2105,56 +2105,6 @@ wheels = [
 ]
 
 [[package]]
-name = "memory-increase"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "arro3-core" },
-    { name = "dask" },
-    { name = "icechunk" },
-    { name = "lithops" },
-    { name = "memray" },
-    { name = "obstore" },
-    { name = "psutil" },
-    { name = "pyarrow" },
-    { name = "virtualizarr" },
-    { name = "xarray" },
-    { name = "zarr" },
-]
-
-[package.optional-dependencies]
-dev = [
-    { name = "coiled" },
-    { name = "jupyter-server-proxy" },
-    { name = "jupyterlab" },
-    { name = "matplotlib" },
-    { name = "pyinstrument" },
-    { name = "snakeviz" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "arro3-core", specifier = "==0.8.0" },
-    { name = "coiled", marker = "extra == 'dev'", specifier = ">=1.133.0" },
-    { name = "dask", specifier = ">=2026.1.2" },
-    { name = "icechunk", git = "https://github.com/earth-mover/icechunk.git?subdirectory=icechunk-python&rev=eb30703485daf4b67fc04e846744b08d6ba6563f" },
-    { name = "jupyter-server-proxy", marker = "extra == 'dev'", specifier = ">=4.4.0" },
-    { name = "jupyterlab", marker = "extra == 'dev'", specifier = ">=4.5.6" },
-    { name = "lithops", specifier = ">=3.6.4" },
-    { name = "matplotlib", marker = "extra == 'dev'" },
-    { name = "memray", specifier = ">=1.19.2" },
-    { name = "obstore", specifier = "==0.9.1" },
-    { name = "psutil" },
-    { name = "pyarrow" },
-    { name = "pyinstrument", marker = "extra == 'dev'", specifier = ">=5.1.2" },
-    { name = "snakeviz", marker = "extra == 'dev'", specifier = ">=2.2.2" },
-    { name = "virtualizarr", git = "https://github.com/zarr-developers/VirtualiZarr.git?rev=333070f397a52cf1c69d9c060cd68539740f8c5f" },
-    { name = "xarray", specifier = "==2026.2.0" },
-    { name = "zarr", git = "https://github.com/zarr-developers/zarr-python.git?rev=8d018608f1abbbbf3b50e5908c611efe74cbed87" },
-]
-provides-extras = ["dev"]
-
-[[package]]
 name = "memray"
 version = "1.19.2"
 source = { registry = "https://pypi.org/simple" }
@@ -3919,6 +3869,60 @@ dependencies = [
     { name = "xarray" },
     { name = "zarr" },
 ]
+
+[[package]]
+name = "virtualizarr-benchmark"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "coiled" },
+    { name = "pyyaml" },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "jupyter-server-proxy" },
+    { name = "jupyterlab" },
+    { name = "matplotlib" },
+    { name = "pyinstrument" },
+    { name = "snakeviz" },
+]
+local = [
+    { name = "arro3-core" },
+    { name = "dask" },
+    { name = "icechunk" },
+    { name = "lithops" },
+    { name = "memray" },
+    { name = "obstore" },
+    { name = "psutil" },
+    { name = "pyarrow" },
+    { name = "virtualizarr" },
+    { name = "xarray" },
+    { name = "zarr" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "arro3-core", marker = "extra == 'local'", specifier = "==0.8.0" },
+    { name = "coiled", specifier = ">=1.133.0" },
+    { name = "dask", marker = "extra == 'local'", specifier = ">=2026.1.2" },
+    { name = "icechunk", marker = "extra == 'local'", git = "https://github.com/earth-mover/icechunk.git?subdirectory=icechunk-python&rev=eb30703485daf4b67fc04e846744b08d6ba6563f" },
+    { name = "jupyter-server-proxy", marker = "extra == 'dev'", specifier = ">=4.4.0" },
+    { name = "jupyterlab", marker = "extra == 'dev'", specifier = ">=4.5.6" },
+    { name = "lithops", marker = "extra == 'local'", specifier = ">=3.6.4" },
+    { name = "matplotlib", marker = "extra == 'dev'" },
+    { name = "memray", marker = "extra == 'local'", specifier = ">=1.19.2" },
+    { name = "obstore", marker = "extra == 'local'", specifier = "==0.9.1" },
+    { name = "psutil", marker = "extra == 'local'" },
+    { name = "pyarrow", marker = "extra == 'local'" },
+    { name = "pyinstrument", marker = "extra == 'dev'", specifier = ">=5.1.2" },
+    { name = "pyyaml" },
+    { name = "snakeviz", marker = "extra == 'dev'", specifier = ">=2.2.2" },
+    { name = "virtualizarr", marker = "extra == 'local'", git = "https://github.com/zarr-developers/VirtualiZarr.git?rev=333070f397a52cf1c69d9c060cd68539740f8c5f" },
+    { name = "xarray", marker = "extra == 'local'", specifier = "==2026.2.0" },
+    { name = "zarr", marker = "extra == 'local'", git = "https://github.com/zarr-developers/zarr-python.git?rev=8d018608f1abbbbf3b50e5908c611efe74cbed87" },
+]
+provides-extras = ["local", "dev"]
 
 [[package]]
 name = "wcwidth"
